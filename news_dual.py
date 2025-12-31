@@ -184,7 +184,8 @@ def fetch_news_by_categories(categories: list = None, backup_per_category: int =
                     "title": article.get("title", ""),
                     "description": article.get("description", "") or article.get("content", ""),
                     "source": article.get("source_name", ""),
-                    "category": CATEGORY_NAMES.get(category, category)
+                    "category": CATEGORY_NAMES.get(category, category),
+                    "link": article.get("link", ""),
                 }
                 
                 news_id = get_news_id(news)
@@ -348,6 +349,7 @@ def fetch_global_news_with_backup(count: int, backup_count: int = 5) -> list:
                     "source": article.get("source_name", ""),
                     "category": CATEGORY_NAMES.get(category, category.title()),
                     "image_url": article.get("image_url", ""),
+                    "link": article.get("link", ""),
                 }
                 
                 news_id = get_news_id(news)
@@ -979,18 +981,29 @@ def create_video(images: list, audio_path: Path, output_path: Path, resolution: 
 
 
 def generate_description(news_list: list) -> str:
-    """Generate YouTube description"""
-    titles = "\n".join([f"{i+1}. {n['title']}" for i, n in enumerate(news_list)])
+    """Generate YouTube description with source links"""
+    stories = []
+    for i, n in enumerate(news_list):
+        title = n['title']
+        link = n.get('link', '')
+        if link:
+            stories.append(f"{i+1}. {title}\n   🔗 {link}")
+        else:
+            stories.append(f"{i+1}. {title}")
+    
+    stories_text = "\n\n".join(stories)
+    
     return f"""Global News Today | AI Generated
 
-Today's Stories:
-{titles}
+📰 Today's Stories:
+
+{stories_text}
 
 ---
-Generated with AI (DALL-E 3 + OpenAI TTS)
-Source: NewsData.io
+🤖 Generated with AI (GPT Image + OpenAI TTS)
+📊 Source: NewsData.io
 
-#news #AI #globalNews #worldnews
+#news #AI #globalNews #worldnews #breakingnews
 """
 
 
@@ -1161,10 +1174,12 @@ Example: If news is about tech, sports, weather → "Dramatic cinematic scene of
         draw.text((x_year+2, height - 100 + 2), year, font=font_medium, fill="black")
         draw.text((x_year, height - 100), year, font=font_medium, fill="#FFD700")
     
-    # 4. 저장
-    img.save(output_path, "PNG")
+    # 4. 저장 (JPEG로 압축 - YouTube 썸네일 2MB 제한)
+    img = img.convert("RGB")
+    jpg_path = Path(str(output_path).replace(".png", ".jpg"))
+    img.save(jpg_path, "JPEG", quality=85)
     
-    return output_path
+    return jpg_path
 
 
 def main():
@@ -1307,7 +1322,7 @@ def main():
         # Generate Shorts thumbnail
         print(f"  Generating Shorts thumbnail...")
         try:
-            shorts_thumb = output_dir / f"{ts}_shorts_thumbnail.png"
+            shorts_thumb = output_dir / f"{ts}_shorts_thumbnail.jpg"
             generate_thumbnail(news_list, shorts_thumb, style="shorts")
             print(f"  [OK] Thumbnail: {shorts_thumb.name}")
         except Exception as e:
@@ -1370,7 +1385,7 @@ def main():
         # Generate Video thumbnail
         print(f"  Generating Video thumbnail...")
         try:
-            video_thumb = output_dir / f"{ts}_video_thumbnail.png"
+            video_thumb = output_dir / f"{ts}_video_thumbnail.jpg"
             generate_thumbnail(news_list, video_thumb, style="video")
             print(f"  [OK] Thumbnail: {video_thumb.name}")
         except Exception as e:
