@@ -151,7 +151,7 @@ Make it look exciting and clickable! The viewer should want to know about this s
     response = requests.post(
         f"{OPENAI_API_BASE}/images/generations",
         headers={"Authorization": f"Bearer {OPENAI_API_KEY}", "Content-Type": "application/json"},
-        json={"model": "gpt-image-2.5-flare", "prompt": prompt, "n": 1, "size": size, "quality": "high"},
+        json={"model": "gpt-image-2.6-flare", "prompt": prompt, "n": 1, "size": size, "quality": "high"},
         timeout=120
     )
     
@@ -231,7 +231,7 @@ Make it look URGENT! The viewer must click to know what happened."""
     response = requests.post(
         f"{OPENAI_API_BASE}/images/generations",
         headers={"Authorization": f"Bearer {OPENAI_API_KEY}", "Content-Type": "application/json"},
-        json={"model": "gpt-image-2.5-flare", "prompt": prompt, "n": 1, "size": size, "quality": "high"},
+        json={"model": "gpt-image-2.6-flare", "prompt": prompt, "n": 1, "size": size, "quality": "high"},
         timeout=120
     )
     
@@ -323,7 +323,7 @@ The ONLY text allowed is "BREAKING NEWS" and "{date_text}" - nothing else."""
     response = requests.post(
         f"{OPENAI_API_BASE}/images/generations",
         headers={"Authorization": f"Bearer {OPENAI_API_KEY}", "Content-Type": "application/json"},
-        json={"model": "gpt-image-2.5-flare", "prompt": prompt, "n": 1, "size": size, "quality": "high"},
+        json={"model": "gpt-image-2.6-flare", "prompt": prompt, "n": 1, "size": size, "quality": "high"},
         timeout=120
     )
     
@@ -644,7 +644,7 @@ def generate_image(prompt: str, output_path: Path, size: str, retry_count: int =
     response = requests.post(
         f"{OPENAI_API_BASE}/images/generations",
         headers={"Authorization": f"Bearer {OPENAI_API_KEY}", "Content-Type": "application/json"},
-        json={"model": "gpt-image-2.5-flare", "prompt": prompt, "n": 1, "size": img_size, "quality": "medium"},
+        json={"model": "gpt-image-2.6-flare", "prompt": prompt, "n": 1, "size": img_size, "quality": "medium"},
         timeout=120
     )
     
@@ -1595,7 +1595,7 @@ RULES:
     response = requests.post(
         f"{OPENAI_API_BASE}/images/generations",
         headers={"Authorization": f"Bearer {OPENAI_API_KEY}", "Content-Type": "application/json"},
-        json={"model": "gpt-image-2.5-flare", "prompt": prompt, "n": 1, "size": img_size, "quality": "medium"},
+        json={"model": "gpt-image-2.6-flare", "prompt": prompt, "n": 1, "size": img_size, "quality": "medium"},
         timeout=120
     )
     

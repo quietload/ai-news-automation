@@ -21,7 +21,7 @@ def generate_image(prompt: str, output_path: Path, size: str):
     response = requests.post(
         f"{OPENAI_API_BASE}/images/generations",
         headers={"Authorization": f"Bearer {OPENAI_API_KEY}", "Content-Type": "application/json"},
-        json={"model": "gpt-image-2.5-flare", "prompt": prompt, "n": 1, "size": size, "quality": "high"},
+        json={"model": "gpt-image-2.6-flare", "prompt": prompt, "n": 1, "size": size, "quality": "high"},
         timeout=120
     )
     
